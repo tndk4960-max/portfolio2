@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans CJK KR', 'NotoSansCJK', 'Malgun Gothic', sans-serif;
+    background: #fff;
+    color: #1a1a2e;
+  }
+
+  /* ── PAGE 1: COVER ── */
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Cover */
+  .cover {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 60px 60px 60px 70px;
+    min-height: 297mm;
+  }
+
+  .cover-tag {
+    background: rgba(255,180,0,0.2);
+    color: #FFB400;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,180,0,0.4);
+    margin-bottom: 32px;
+  }
+
+  .cover-main-title {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    font-weight: 300;
+  }
+
+  .cover-name {
+    font-size: 54px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+
+  .cover-name span {
+    color: #FFB400;
+  }
+
+  .cover-position {
+    font-size: 20px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+  }
+
+  .cover-divider {
+    width: 60px;
+    height: 3px;
+    background: #FFB400;
+    margin-bottom: 32px;
+    border-radius: 2px;
+  }
+
+  .cover-desc {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.9;
+    max-width: 400px;
+    font-weight: 300;
+  }
+
+  .cover-quote {
+    margin-top: 48px;
+    padding: 20px 24px;
+    border-left: 3px solid #FFB400;
+    background: rgba(255,180,0,0.07);
+    border-radius: 0 8px 8px 0;
+    max-width: 420px;
+  }
+
+  .cover-quote p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.8;
+    font-style: italic;
+  }
+
+  .cover-quote .quote-src {
+    font-size: 11px;
+    color: #FFB400;
+    margin-top: 8px;
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  .cover-deco {
+    position: absolute;
+    right: -60px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,180,0,0.15);
+  }
+
+  .cover-deco2 {
+    position: absolute;
+    right: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: rgba(255,180,0,0.04);
+    border: 1px solid rgba(255,180,0,0.1);
+  }
+
+  .cover-bottom {
+    position: absolute;
+    bottom: 40px;
+    left: 70px;
+    right: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .cover-bottom-text {
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 1px;
+  }
+
+  .cover-year {
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 1px;
+  }
+
+  /* ── INNER PAGES ── */
+  .inner {
+    background: #fff;
+    padding: 0;
+    min-height: 297mm;
+  }
+
+  .page-header {
+    background: linear-gradient(135deg, #0f0c29, #302b63);
+    padding: 28px 60px 28px 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .page-header h2 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .page-header .pg-num {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 2px;
+  }
+
+  .page-content {
+    padding: 48px 60px 48px 70px;
+  }
+
+  /* Section Title */
+  .section-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #FFB400;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-size: 30px;
+    font-weight: 900;
+    color: #1a1a2e;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .section-sub {
+    font-size: 13.5px;
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+
+  /* Experience Card */
+  .exp-card {
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    border: 1px solid #eee;
+  }
+
+  .exp-card-header {
+    background: linear-gradient(135deg, #0f0c29, #302b63);
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .exp-card-header .company {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .exp-card-header .role-badge {
+    background: rgba(255,180,0,0.2);
+    color: #FFB400;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,180,0,0.3);
+  }
+
+  .exp-card-body {
+    padding: 24px 28px;
+    background: #fafafa;
+  }
+
+  .highlight-row {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .highlight-chip {
+    background: #fff;
+    border: 1.5px solid #e8e0ff;
+    color: #302b63;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 20px;
+  }
+
+  .exp-desc {
+    font-size: 13.5px;
+    color: #444;
+    line-height: 2;
+  }
+
+  .exp-bullet {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .exp-bullet::before {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 6px;
+    min-width: 6px;
+    background: #FFB400;
+    border-radius: 50%;
+    margin-top: 8px;
+  }
+
+  /* Marketing section */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .stat-card {
+    background: linear-gradient(135deg, #f8f6ff, #fff0e6);
+    border: 1px solid #ede8ff;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .stat-card .stat-icon {
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+
+  .stat-card .stat-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #888;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .stat-card .stat-val {
+    font-size: 14px;
+    font-weight: 700;
+    color: #302b63;
+    line-height: 1.4;
+  }
+
+  /* Skills badges */
+  .skill-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .skill-badge {
+    background: #f5f3ff;
+    color: #302b63;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1.5px solid #e0d8ff;
+  }
+
+  .skill-badge.gold {
+    background: #fff8e6;
+    color: #8a6200;
+    border-color: #FFB400;
+  }
+
+  /* Leadership */
+  .lead-banner {
+    background: linear-gradient(135deg, #1a1a2e, #302b63);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lead-banner::after {
+    content: '🥋';
+    position: absolute;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 48px;
+    opacity: 0.18;
+  }
+
+  .lead-banner h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .lead-banner .lead-role {
+    font-size: 11px;
+    font-weight: 700;
+    color: #FFB400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .lead-banner p {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.85;
+    font-weight: 300;
+  }
+
+  .lead-points {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .lead-point {
+    background: #f8f6ff;
+    border-radius: 10px;
+    padding: 16px 18px;
+    border-left: 3px solid #302b63;
+  }
+
+  .lead-point .lp-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #302b63;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  .lead-point .lp-desc {
+    font-size: 12.5px;
+    color: #555;
+    line-height: 1.7;
+  }
+
+  /* Final page */
+  .final-page {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    min-height: 297mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px;
+    text-align: center;
+    page-break-after: avoid;
+  }
+
+  .final-icon {
+    font-size: 60px;
+    margin-bottom: 28px;
+    opacity: 0.9;
+  }
+
+  .final-page h2 {
+    font-size: 32px;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+
+  .final-page h2 span { color: #FFB400; }
+
+  .final-page p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.9;
+    max-width: 420px;
+    font-weight: 300;
+    margin-bottom: 40px;
+  }
+
+  .final-chips {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .final-chip {
+    background: rgba(255,180,0,0.15);
+    border: 1px solid rgba(255,180,0,0.35);
+    color: #FFB400;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 20px;
+    border-radius: 24px;
+  }
+
+  /* divider */
+  .sep {
+    height: 1px;
+    background: #eee;
+    margin: 28px 0;
+  }
+
+  @media print {
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page { page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     PAGE 1 · COVER
+══════════════════════════════════════ -->
+<div class="page">
+  <div class="cover">
+    <div class="cover-deco"></div>
+    <div class="cover-deco2"></div>
+
+    <div class="cover-tag">📚 콘텐츠 PD 지원 포트폴리오</div>
+
+    <p class="cover-main-title">LEZHIN COMICS · BOMTOON</p>
+    <h1 class="cover-name">읽고, 분석하고,<br><span>연결합니다.</span></h1>
+    <p class="cover-position">콘텐츠 기획 PD 지원자</p>
+
+    <div class="cover-divider"></div>
+
+    <p class="cover-desc">
+      작품을 소비하는 독자로 시작해<br>
+      콘텐츠의 가치를 발굴하고 전달하는<br>
+      기획자로 성장해온 이야기입니다.
+    </p>
+
+    <div class="cover-quote">
+      <p>
+        "평소 봄툰, 레진코믹스를 즐겨 보며 주변 사람들에게 작품을 추천하다가<br>
+        <strong style="color:#FFB400;">'너 진짜 영업 잘한다, 해봐!'</strong>라는 말을 듣고 지원을 결심했습니다."
+      </p>
+      <p class="quote-src">— 지원 동기</p>
+    </div>
+
+    <div class="cover-bottom">
+      <span class="cover-bottom-text">CONTENTS PD APPLICATION</span>
+      <span class="cover-year">2025</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 2 · INTRO
+══════════════════════════════════════ -->
+<div class="page inner">
+  <div class="page-header">
+    <h2>About Me</h2>
+    <span class="pg-num">01 / 05</span>
+  </div>
+  <div class="page-content">
+
+    <p class="section-eyebrow">WHY I APPLY</p>
+    <h2 class="section-title">취향을 언어로 만들어<br>1.5만 번 공유됐습니다.</h2>
+    <p class="section-sub">
+      "좋아한다"는 말은 누구나 합니다. 저는 숫자로 증명합니다.<br>
+      작품 추천 게시글이 X에서 1.5만 알티를 기록했습니다.
+    </p>
+
+    <div class="exp-card">
+      <div class="exp-card-body" style="padding: 28px 32px; background: #fff; border-radius: 12px;">
+        <div class="exp-bullet" style="font-size:14px; color:#333; line-height:1.9; margin-bottom:16px;">
+          <span>X에서 작품 추천·영업 게시글을 올렸고, <strong>1.5만 알티</strong>를 기록했습니다. 단순한 "이거 재밌어요"가 아니라, 왜 이 작품이 좋은지 서사와 감정 포인트를 짚어 설명한 글이 그만큼 많은 사람에게 닿았습니다.</span>
+        </div>
+        <div class="exp-bullet" style="font-size:14px; color:#333; line-height:1.9; margin-bottom:16px;">
+          <span>작품을 읽은 후 스토리 구조, 캐릭터 설계, 독자가 반응하는 감정 포인트를 분석하고 언어로 풀어내는 것이 자연스럽게 몸에 배어 있습니다. 이 분석력이 콘텐츠 PD의 핵심 역량과 맞닿아 있다고 확신합니다.</span>
+        </div>
+        <div class="exp-bullet" style="font-size:14px; color:#333; line-height:1.9;">
+          <span>콘텐츠를 소비하는 독자의 언어로 작품의 가치를 설명할 수 있다는 것 — 작가와 플랫폼, 독자를 연결하는 PD에게 가장 필요한 역량이라고 생각합니다.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:20px;">
+      <div class="stat-card">
+        <div class="stat-icon">🔁</div>
+        <div class="stat-label">작품 추천 게시글 알티 수</div>
+        <div class="stat-val" style="font-size:22px; color:#302b63;">1.5만 RT</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📖</div>
+        <div class="stat-label">핵심 역량</div>
+        <div class="stat-val">읽기 · 분석 · 전달</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 3 · CUDDLY STUDIO + MARKETING
+══════════════════════════════════════ -->
+<div class="page inner">
+  <div class="page-header">
+    <h2>Experience</h2>
+    <span class="pg-num">02 / 05</span>
+  </div>
+  <div class="page-content">
+
+    <!-- 커들리 스튜디오 -->
+    <p class="section-eyebrow">MAIN EXPERIENCE</p>
+    <h2 class="section-title" style="font-size:24px; margin-bottom:4px;">커들리 스튜디오</h2>
+    <p class="section-sub">콘텐츠 기획/PD</p>
+
+    <div class="exp-card">
+      <div class="exp-card-header">
+        <span class="company">Cuddly Studio</span>
+        <span class="role-badge">콘텐츠 기획 · PD</span>
+      </div>
+      <div class="exp-card-body">
+        <div class="highlight-row">
+          <span class="highlight-chip">🎬 콘텐츠 기획</span>
+          <span class="highlight-chip">📋 프로젝트 매니징</span>
+          <span class="highlight-chip">🤝 작가 커뮤니케이션</span>
+          <span class="highlight-chip">📊 시장 분석</span>
+        </div>
+        <div class="exp-bullet">
+          <span>콘텐츠 기획 및 PD 직무를 수행하며 프로젝트 전반의 흐름을 직접 관리하는 경험을 쌓았습니다. 기획 단계부터 실행까지 주도적으로 참여하였습니다.</span>
+        </div>
+        <div class="exp-bullet">
+          <span>작가 및 내부 팀과의 긴밀한 커뮤니케이션을 통해 콘텐츠 방향성을 조율하고, 독자 반응을 분석하여 기획에 반영하는 프로세스를 경험했습니다.</span>
+        </div>
+        <div class="exp-bullet">
+          <span>실무에서 쌓은 기획력과 PD 경험은 레진코믹스·봄툰의 콘텐츠 발굴 및 작가 매니지먼트 직무에 직결되는 역량입니다.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sep"></div>
+
+    <!-- 마케팅 학회 -->
+    <p class="section-eyebrow" style="margin-top:0;">ACTIVITY</p>
+    <h2 class="section-title" style="font-size:22px; margin-bottom:4px;">마케팅 학회</h2>
+    <p class="section-sub" style="margin-bottom:16px;">커뮤니케이션 · 협업 · 도전</p>
+
+    <div class="grid-2">
+      <div class="stat-card">
+        <div class="stat-icon">💬</div>
+        <div class="stat-label">커뮤니케이션 능력</div>
+        <div class="stat-val">기업 실무진과의<br>직접 소통 경험</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🎨</div>
+        <div class="stat-label">디자인 협업툴</div>
+        <div class="stat-val">협업 기반<br>크리에이티브 산출물</div>
+      </div>
+    </div>
+
+    <div class="skill-grid" style="margin-top:14px;">
+      <span class="skill-badge gold">기업 커뮤니케이션</span>
+      <span class="skill-badge">디자인 협업툴 활용</span>
+      <span class="skill-badge">도전과제 이수</span>
+      <span class="skill-badge">팀 프로젝트 리드</span>
+      <span class="skill-badge">마케팅 전략 수립</span>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 4 · LEADERSHIP
+══════════════════════════════════════ -->
+<div class="page inner">
+  <div class="page-header">
+    <h2>Leadership</h2>
+    <span class="pg-num">03 / 05</span>
+  </div>
+  <div class="page-content">
+
+    <p class="section-eyebrow">LEADERSHIP EXPERIENCE</p>
+    <h2 class="section-title">다양한 이해관계를<br>조율하는 사람</h2>
+    <p class="section-sub">
+      이화태권도 관리부장으로서 많은 부원들의 요구와 갈등을 조율하며,<br>
+      조직 내 신뢰와 협력을 이끌어온 경험을 쌓았습니다.
+    </p>
+
+    <div class="lead-banner">
+      <div class="lead-role">이화태권도 · 관리부장</div>
+      <h3>수십 명의 이해관계를 조율한 리더십</h3>
+      <p>
+        체계가 다른 다양한 부원들의 의견을 경청하고, 조직의 목표와 개인의 니즈를 균형 있게 조율하는
+        역할을 맡았습니다. 갈등 상황에서도 감정보다 논리와 공감으로 접근하며 팀의 신뢰를 유지했습니다.
+      </p>
+    </div>
+
+    <div class="lead-points">
+      <div class="lead-point">
+        <div class="lp-title">🎯 이해관계 조율</div>
+        <div class="lp-desc">다수 부원의 서로 다른 요구사항을 조율하고 최적의 해결책 도출</div>
+      </div>
+      <div class="lead-point">
+        <div class="lp-title">🤝 신뢰 기반 관계</div>
+        <div class="lp-desc">장기적 신뢰 구축을 위한 투명한 의사소통과 일관된 태도 유지</div>
+      </div>
+      <div class="lead-point">
+        <div class="lp-title">📋 조직 운영</div>
+        <div class="lp-desc">일정 관리, 내부 규정 수립, 행정 업무 전반을 주도적으로 수행</div>
+      </div>
+    </div>
+
+    <div class="sep"></div>
+
+    <p class="section-eyebrow">WHY THIS MATTERS FOR PD</p>
+    <div class="exp-card-body" style="background: #f8f6ff; border-radius: 12px; padding: 22px 26px; border: 1px solid #ede8ff;">
+      <div class="exp-bullet">
+        <span style="font-size:13.5px; color:#333; line-height:1.85;">콘텐츠 PD는 작가, 편집, 마케팅, 플랫폼 팀 등 다양한 이해관계자를 연결하는 허브 역할입니다. 관리부장 경험에서 체득한 이해관계 조율 능력은 현업에서 바로 발휘될 수 있는 역량입니다.</span>
+      </div>
+      <div class="exp-bullet">
+        <span style="font-size:13.5px; color:#333; line-height:1.85;">원하는 것이 다른 사람들 사이에서 공통의 목표를 찾아내는 능력, 그것이 좋은 PD의 핵심이라 믿습니다.</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 5 · LEZHIN PROPOSAL
+══════════════════════════════════════ -->
+<div class="page inner">
+  <div class="page-header">
+    <h2>My Proposal</h2>
+    <span class="pg-num">04 / 05</span>
+  </div>
+  <div class="page-content">
+
+    <p class="section-eyebrow">PLATFORM IMPROVEMENT IDEA</p>
+    <h2 class="section-title">SNS 속 원석을<br>플랫폼으로 데려옵니다</h2>
+    <p class="section-sub">
+      X(트위터)에서 활동하는 BL 연성 작가들 — 그 안에 레진의 다음 얼굴이 있습니다
+    </p>
+
+    <div class="lead-banner" style="margin-bottom:20px;">
+      <div class="lead-role">PROPOSAL · SNS 기반 신인 작가 발굴 시스템</div>
+      <h3>실력 있는 작가가 플랫폼 밖에 있습니다</h3>
+      <p>
+        요즘 X(트위터)에는 BL 장르를 중심으로 완성도 높은 작품을 연재하는
+        일반인 작가들이 활발하게 활동하고 있습니다. 이들의 작품은 팬덤 내에서
+        빠르게 공유되고 뜨거운 반응을 얻지만, 정식 플랫폼으로 연결되는 경우는
+        드뭅니다. 바로 이 지점이 레진코믹스가 선점할 수 있는 기회입니다.
+      </p>
+    </div>
+
+    <div class="lead-points" style="margin-bottom:20px;">
+      <div class="lead-point">
+        <div class="lp-title">🔍 기회 발견</div>
+        <div class="lp-desc">X에서 BL 연성 작품을 즐겨 감상하고 활발히 공유하며 커뮤니티 반응을 직접 체감</div>
+      </div>
+      <div class="lead-point">
+        <div class="lp-title">💡 제안 방향</div>
+        <div class="lp-desc">SNS 활동 작가 모니터링 → PD가 직접 컨택 → 플랫폼 연재 전환 파이프라인 구축</div>
+      </div>
+      <div class="lead-point">
+        <div class="lp-title">📈 기대 효과</div>
+        <div class="lp-desc">이미 팬덤이 형성된 작가 영입으로 초기 독자 유입 및 BL 라인업 강화</div>
+      </div>
+    </div>
+
+    <div class="exp-card-body" style="background: #fff8e6; border-radius: 12px; padding: 22px 26px; border: 1.5px solid #FFB400;">
+      <p style="font-size:11px; font-weight:700; letter-spacing:2px; color:#8a6200; text-transform:uppercase; margin-bottom:10px;">💬 내가 이 발굴을 잘할 수 있는 이유</p>
+      <div class="exp-bullet">
+        <span style="font-size:13.5px; color:#444; line-height:1.85;">X에서 BL 장르를 오래 감상하고 공유해온 사람으로서, 커뮤니티 안에서 어떤 작품이 반응을 얻는지, 어떤 작가가 성장 가능성을 지니는지를 독자의 감각으로 자연스럽게 포착합니다.</span>
+      </div>
+      <div class="exp-bullet">
+        <span style="font-size:13.5px; color:#444; line-height:1.85;">단순히 '잘 그린다'를 넘어 서사 구조와 독자 반응 포인트를 분석하는 습관이 있어, 플랫폼 연재 가능성을 가진 작가를 남들보다 빠르게 알아볼 수 있습니다.</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 6 · CLOSING
+══════════════════════════════════════ -->
+<div class="page">
+  <div class="final-page">
+    <div class="final-icon">📚</div>
+    <h2>작품을 사랑하는 사람이<br><span>가장 좋은 PD가 됩니다.</span></h2>
+    <p>
+      독자의 눈으로 발굴하고, 분석가의 머리로 기획하며,<br>
+      커뮤니케이터의 입으로 연결합니다.<br><br>
+      레진코믹스·봄툰과 함께 더 많은 독자에게<br>
+      좋은 작품을 닿게 하고 싶습니다.
+    </p>
+    <div class="final-chips">
+      <span class="final-chip">콘텐츠 분석력</span>
+      <span class="final-chip">기획 실무 경험</span>
+      <span class="final-chip">이해관계 조율</span>
+      <span class="final-chip">마케팅 감각</span>
+      <span class="final-chip">독자 중심 사고</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
